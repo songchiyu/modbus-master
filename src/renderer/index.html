@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>MBMaster — Modbus 主站调试助手</title>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MBMaster <span class="ver">v0.2</span> <span class="by">雷神汤汤饭</span></div>
+    <div class="actions">
+      <button id="btnNewProject" class="btn" title="新建默认工程">新建</button>
+      <button id="btnOpenProject" class="btn" title="打开 .mbproj 工程">打开</button>
+      <button id="btnSaveProject" class="btn" title="保存工程到文件">保存</button>
+      <button id="btnConnCfg" class="btn">连接设置</button>
+      <button id="btnListPorts" class="btn">列串口</button>
+      <button id="btnConnect" class="btn btn-primary">连接</button>
+      <button id="btnDisconnect" class="btn">断开</button>
+      <button id="btnRecord" class="btn">开始记录</button>
+    </div>
+    <div class="conn-state" id="connState">未连接</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel grid-panel">
+      <div class="panel-title">
+        数据监视（点位 / 解码）
+        <span class="panel-hint">别名可点编辑量程/报警，值可双击写入</span>
+      </div>
+      <div id="dataView" class="data-view"></div>
+    </section>
+    <section class="panel chart-panel">
+      <div class="panel-title chart-title">
+        实时趋势
+        <select id="chart-select" class="chart-select"></select>
+        <span class="actions-inline">
+          <button id="chart-pause" class="btn btn-sm">⏸ 暂停</button>
+          <button id="chart-clear" class="btn btn-sm">清空</button>
+        </span>
+      </div>
+      <div id="trend-wrap" class="trend-wrap"></div>
+    </section>
+    <section class="panel log-panel">
+      <div class="panel-title">
+        日志 / 报文
+        <span class="actions-inline"><button id="btnClearLog" class="btn btn-sm">清空日志</button></span>
+      </div>
+      <div id="logView" class="log-view"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="statusbar">就绪</span>
+    <span class="status-meta">TX <span id="stat-tx">0</span> · RX <span id="stat-rx">0</span></span>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

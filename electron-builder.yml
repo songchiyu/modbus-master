@@ -1,0 +1,44 @@
+appId: cn.lsttf.mbmaster
+productName: MBMaster
+copyright: Copyright © 2026 雷神汤汤饭
+publish: null
+
+directories:
+  output: dist
+  buildResources: resources
+
+files:
+  - out/**/*
+  - package.json
+  - node_modules/**/*
+  - "!**/*.map"
+  - "!scripts/**"
+
+asar: true
+# .node 原生二进制必须放在 asar 之外才能被 require 加载
+asarUnpack:
+  - "**/*.node"
+
+# @serialport/bindings-cpp 是 N-API v8 模块，预编译二进制在 Node/Electron 下通用，
+# 无需 electron-rebuild 重新编译（也不需要 Python/C++ 编译工具链）。
+# npmRebuild: false 让 electron-builder 跳过原生模块重编这步，直接打包预编译二进制。
+npmRebuild: false
+
+win:
+  target:
+    - nsis
+    - portable
+  artifactName: MBMaster-${version}-${arch}.${ext}
+  publisherName: 雷神汤汤饭
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+
+portable:
+  artifactName: MBMaster-Portable-${version}-${arch}.${ext}
+
+releaseInfo:
+  releaseNotes: "v0.2.0：新增 uPlot 实时趋势图、CSV 数据录制、量程换算与报警监视、工程保存/打开、串口 RTU 连接设置、断线自动重连"
