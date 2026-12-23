@@ -2,6 +2,7 @@
 
 > 作者：**雷神汤汤饭**
 > 定位：油气井口仪表工现场调试 / 快速扫描工具（桌面版，Windows 10/11）
+> 安卓版（手机）：[songchiyu/modbus-apk](https://github.com/songchiyu/modbus-apk)
 
 MBMaster 是一个从零重写、对标并超越 ModScan32 的 **Modbus 主站（Master）调试软件**。
 支持 **TCP** 与 **串口 RTU** 两种链路，原生支持浮点 / 长整型 / 各种字节序（Swapped）解码，
